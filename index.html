@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2022 高雄 · 好朋友家庭之旅</title><style>body{margin:0;font-family:"Noto Serif TC",serif;background:#f7f3ec;color:#26303a}header{height:84vh;background:url(images/kho-076.jpg) center 35%/cover;display:flex;align-items:flex-end;color:#fff}header div{padding:40px;background:linear-gradient(transparent,rgba(15,35,55,.8));width:100%}h1{font-size:clamp(34px,7vw,64px);margin:0}header p{font-size:18px}nav{position:sticky;top:0;background:#14506bee;padding:10px;text-align:center;z-index:5}nav a{color:#e8f2f8;margin:0 8px;text-decoration:none;font-size:14px}section{max-width:1180px;margin:0 auto;padding:44px 20px}section>p{line-height:1.9;font-size:17px}.date{color:#c05a2e;letter-spacing:2px;font-size:14px}h2{font-size:32px;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}figure{margin:0;background:#fff;padding:8px;box-shadow:0 2px 10px rgba(39,65,86,.12)}figure img{width:100%;height:300px;object-fit:cover;cursor:pointer;display:block}figcaption{padding:10px 4px 4px;font-size:15px;line-height:1.6}figcaption span{display:block;color:#999;font-size:12px}.mood{background:#e9e2d2}.mood p{font-size:18px;line-height:2}#lb{display:none;position:fixed;inset:0;background:rgba(10,18,28,.95);z-index:50;text-align:center}#lb img{max-width:92vw;max-height:82vh;margin-top:4vh}#lb button{position:absolute;background:none;border:none;color:#fff;font-size:42px;cursor:pointer}#close{top:10px;right:22px}#prev{left:16px;top:45%}#next{right:16px;top:45%}#cap{color:#eee;padding:12px;font-size:16px}
+/* Motion effects v3 (no snow) */
+html{scroll-behavior:smooth}
+header,.hero{position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:-6%;background-image:var(--hero,none);background-position:center 30%;background-size:cover;animation:kb 18s ease-in-out infinite alternate;z-index:0}
+header>*{position:relative;z-index:1}
+.hero>img{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-2%)}}
+h1{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+#progress{position:fixed;top:0;left:0;height:3px;background:#e08a4c;width:0;z-index:99}
+html.motion figure,html.motion .card{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;transform-style:preserve-3d;will-change:transform}
+html.motion figure.in,html.motion .card.in{opacity:1;transform:none}
+figure:hover,.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+figure img,.card img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+figure:hover img,.card:hover img{transform:scale(1.045)}
+.grid,.cards{perspective:900px}
+html.motion section h2,html.motion .ch h2{position:relative;display:inline-block}
+html.motion section h2::after,html.motion .ch h2::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:0;background:linear-gradient(90deg,#e08a4c,#f0c040);transition:width 1s cubic-bezier(.2,.7,.2,1) .2s}
+html.motion section h2.in::after,html.motion .ch h2.in::after{width:100%}
+nav a{transition:color .25s}
+nav a.active{color:#ffd9ae;font-weight:700}
+#topBtn{position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;background:#274156;color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .4s ease;z-index:60;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+#topBtn.show{opacity:1;pointer-events:auto;transform:none}
+#topBtn:hover{background:#e08a4c;transform:translateY(-3px)}
+#lb img{animation:zoomin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes zoomin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.motion figure,html.motion .card{opacity:1;transform:none}}
+</style><script>document.documentElement.classList.add('motion')</script></head><body>
+<header><div><h1>2022 高雄 · 好朋友家庭之旅</h1><p>2022 年 4 月 2 日 – 4 月 4 日 · 清明連假 · 鐵板燒大餐與港都騎行 · 共 250 張</p></div></header>
+<nav><a href="#ch1">抵達高雄</a><a href="#ch2">鐵板燒大餐</a><a href="#ch3">圖書館夜色</a><a href="#ch4">騎向港邊</a><a href="#ch5">駁二與港灣</a><a href="#ch6">三和銀行的下午茶</a><a href="#ch7">駁二慢遊，傍晚收尾</a><a href="#mood">心情寫照</a></nav>
+<section id="ch1"><div class="date">2022 年 4 月 2 日晚 – 4 月 3 日傍晚</div><h2>第一章 · 抵達高雄</h2><p>清明連假，幾個好朋友帶著家人一起南下高雄。第一晚在飯店房裡開紅酒、吃零食聊天；隔天下午走進飯店大廳，金色小球如星雨垂落，藝術品與獎盃陳列其間，從高樓望出去是整座城市的屋頂，頂樓無邊際泳池映著傍晚的天空。</p><div class="grid">
+<figure><img loading="lazy" src="images/kho-001.jpg" alt="戴口罩男子在吧台開紅酒，桌上擺著洋芋片與酒杯"><figcaption>戴口罩男子在吧台開紅酒，桌上擺著洋芋片與酒杯<span>2022-04-02 21:41 · IMG_8382</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-002.jpg" alt="男子彎身開紅酒，同行者在旁舉手機拍攝記錄"><figcaption>男子彎身開紅酒，同行者在旁舉手機拍攝記錄<span>2022-04-02 21:41 · IMG_8385</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-003.jpg" alt="飯店大廳金球裝置懸在水池上方，倒影映著燈光"><figcaption>飯店大廳金球裝置懸在水池上方，倒影映著燈光<span>2022-04-03 14:23 · IMG_8386</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-004.jpg" alt="直式拍下飯店大廳金球與水池，空間顯得更深邃"><figcaption>直式拍下飯店大廳金球與水池，空間顯得更深邃<span>2022-04-03 14:23 · IMG_8388</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-005.jpg" alt="兩座金色人形獎盃並排陳列，後方還有銀色獎座"><figcaption>兩座金色人形獎盃並排陳列，後方還有銀色獎座<span>2022-04-03 14:31 · IMG_8389</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-006.jpg" alt="深色牆上掛著色彩繽紛的圓形曼陀羅拼貼作品"><figcaption>深色牆上掛著色彩繽紛的圓形曼陀羅拼貼作品<span>2022-04-03 14:32 · IMG_8390</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-007.jpg" alt="黑白方塊拼成的波浪牆面下，有人低頭經過"><figcaption>黑白方塊拼成的波浪牆面下，有人低頭經過<span>2022-04-03 14:32 · IMG_8392</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-008.jpg" alt="藍色紋理如海浪般的直幅壁面藝術近距離特寫"><figcaption>藍色紋理如海浪般的直幅壁面藝術近距離特寫<span>2022-04-03 14:32 · IMG_8394</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-009.jpg" alt="從側面看大廳金球裝置，後方牆上掛著花卉畫作"><figcaption>從側面看大廳金球裝置，後方牆上掛著花卉畫作<span>2022-04-03 14:32 · IMG_8395</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-010.jpg" alt="金色小球垂吊在水池上方，近看如星點般閃爍"><figcaption>金色小球垂吊在水池上方，近看如星點般閃爍<span>2022-04-03 14:32 · IMG_8398</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-011.jpg" alt="從高樓俯瞰高雄市區，住宅大樓與街道盡收眼底"><figcaption>從高樓俯瞰高雄市區，住宅大樓與街道盡收眼底<span>2022-04-03 15:00 · IMG_8399</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-012.jpg" alt="高聳住宅大樓矗立窗前，遠處市景在陰天下展開"><figcaption>高聳住宅大樓矗立窗前，遠處市景在陰天下展開<span>2022-04-03 15:00 · IMG_8401</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-013.jpg" alt="頂樓無邊際泳池映著天空，玻璃欄外是城市高樓"><figcaption>頂樓無邊際泳池映著天空，玻璃欄外是城市高樓<span>2022-04-03 17:19 · IMG_8402</span></figcaption></figure>
+</div></section>
+<section id="ch2"><div class="date">2022 年 4 月 3 日晚</div><h2>第二章 · 鐵板燒大餐</h2><p>這趟旅程的重頭戲，是晚上一場講究的鐵板燒。主廚端出整盒龍蝦與鮑魚當開場，前菜在藍色琉璃盤上如藝術品；鰻魚、鮑魚鹽焗、和牛一道道在鐵板上完成，銅蓋掀開的蒸氣、切肉的專注神情，都成了餐桌邊最好的表演。最後以炒飯收尾，大家吃得心滿意足。</p><div class="grid">
+<figure><img loading="lazy" src="images/kho-014.jpg" alt="鐵板燒吧台尚未開席，酒杯與餐巾整齊擺放著"><figcaption>鐵板燒吧台尚未開席，酒杯與餐巾整齊擺放著<span>2022-04-03 18:44 · IMG_8404</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-015.jpg" alt="主廚端著木盒海鮮食材登場，龍蝦與配菜很醒目"><figcaption>主廚端著木盒海鮮食材登場，龍蝦與配菜很醒目<span>2022-04-03 18:45 · IMG_8405</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-016.jpg" alt="木盒裡龍蝦、鮑魚、柑橘與櫻花枝擺得像藝術品"><figcaption>木盒裡龍蝦、鮑魚、柑橘與櫻花枝擺得像藝術品<span>2022-04-03 18:45 · IMG_8407</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-017.jpg" alt="戴高帽的主廚站在海鮮木盒後方，面向鏡頭站立"><figcaption>戴高帽的主廚站在海鮮木盒後方，面向鏡頭站立<span>2022-04-03 18:46 · IMG_8408</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-018.jpg" alt="藍色玻璃盤上精緻前菜，旁邊配脆片與小玻璃盅"><figcaption>藍色玻璃盤上精緻前菜，旁邊配脆片與小玻璃盅<span>2022-04-03 18:51 · IMG_8412</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-019.jpg" alt="主廚在鐵板前專注烹調，前方藍盤與紅酒杯入鏡"><figcaption>主廚在鐵板前專注烹調，前方藍盤與紅酒杯入鏡<span>2022-04-03 18:53 · IMG_8414</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-020.jpg" alt="主廚揮鏟料理鐵板餐點，桌前藍盤前菜尚未吃完"><figcaption>主廚揮鏟料理鐵板餐點，桌前藍盤前菜尚未吃完<span>2022-04-03 18:53 · IMG_8415</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-021.jpg" alt="主廚在鐵板上切碎蒜末，動作俐落準備爆香"><figcaption>主廚在鐵板上切碎蒜末，動作俐落準備爆香<span>2022-04-03 18:57 · IMG_8416</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-022.jpg" alt="主廚低頭切著鐵板上的配料，紅酒杯就在一旁"><figcaption>主廚低頭切著鐵板上的配料，紅酒杯就在一旁<span>2022-04-03 19:03 · IMG_8418</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-023.jpg" alt="灰色圓盤中央小巧主菜，點綴綠色蔬菜與醬汁"><figcaption>灰色圓盤中央小巧主菜，點綴綠色蔬菜與醬汁<span>2022-04-03 19:05 · IMG_8419</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-024.jpg" alt="主廚擦拭鐵板，木板上放著烤得油亮的長條魚排"><figcaption>主廚擦拭鐵板，木板上放著烤得油亮的長條魚排<span>2022-04-03 19:12 · IMG_8421</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-025.jpg" alt="主廚雙手持刀，在木板上分切油亮的烤魚排"><figcaption>主廚雙手持刀，在木板上分切油亮的烤魚排<span>2022-04-03 19:12 · IMG_8422</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-026.jpg" alt="主廚將木板上的魚排切段，白色餐盤已備在前方"><figcaption>主廚將木板上的魚排切段，白色餐盤已備在前方<span>2022-04-03 19:13 · IMG_8423</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-027.jpg" alt="主廚扶著木板上的烤魚排，準備進行下一道分切"><figcaption>主廚扶著木板上的烤魚排，準備進行下一道分切<span>2022-04-03 19:13 · IMG_8427</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-028.jpg" alt="主廚在鐵板上排列一小塊一小塊烤好的魚肉"><figcaption>主廚在鐵板上排列一小塊一小塊烤好的魚肉<span>2022-04-03 19:14 · IMG_8428</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-029.jpg" alt="主廚舀起醬汁淋向魚肉，鐵板上整齊排著成品"><figcaption>主廚舀起醬汁淋向魚肉，鐵板上整齊排著成品<span>2022-04-03 19:14 · IMG_8429</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-030.jpg" alt="白色長盤盛著醬烤魚肉與金黃配菜，賣相誘人"><figcaption>白色長盤盛著醬烤魚肉與金黃配菜，賣相誘人<span>2022-04-03 19:18 · IMG_8430</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-031.jpg" alt="主廚背對鏡頭忙碌著，吧台上銅鍋與海鮮待料理"><figcaption>主廚背對鏡頭忙碌著，吧台上銅鍋與海鮮待料理<span>2022-04-03 19:21 · IMG_8431</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-032.jpg" alt="主廚為鐵板上的鍋物調味，酒杯在前方閃著光"><figcaption>主廚為鐵板上的鍋物調味，酒杯在前方閃著光<span>2022-04-03 19:21 · IMG_8433</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-033.jpg" alt="主廚彎身整理鍋中食材，紅酒杯與水杯擺在桌前"><figcaption>主廚彎身整理鍋中食材，紅酒杯與水杯擺在桌前<span>2022-04-03 19:21 · IMG_8434</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-034.jpg" alt="主廚專注擺盤鍋物料理，雙手細心調整食材位置"><figcaption>主廚專注擺盤鍋物料理，雙手細心調整食材位置<span>2022-04-03 19:21 · IMG_8435</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-035.jpg" alt="主廚在鐵板上切開粉嫩魚排，肉質看來十分鮮嫩"><figcaption>主廚在鐵板上切開粉嫩魚排，肉質看來十分鮮嫩<span>2022-04-03 19:22 · IMG_8437</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-036.jpg" alt="主廚一手持鏟一手持刀，俐落分切鐵板上的魚排"><figcaption>主廚一手持鏟一手持刀，俐落分切鐵板上的魚排<span>2022-04-03 19:22 · IMG_8438</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-037.jpg" alt="主廚側身伸手取物，鐵板上的魚排正冒著熱氣"><figcaption>主廚側身伸手取物，鐵板上的魚排正冒著熱氣<span>2022-04-03 19:22 · IMG_8439</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-038.jpg" alt="主廚低頭切著烤至金黃的魚排，刀工沉穩專注"><figcaption>主廚低頭切著烤至金黃的魚排，刀工沉穩專注<span>2022-04-03 19:23 · IMG_8441</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-039.jpg" alt="主廚擦拭鐵板檯面，旁邊鮑魚上放著檸檬片"><figcaption>主廚擦拭鐵板檯面，旁邊鮑魚上放著檸檬片<span>2022-04-03 19:28 · IMG_8445</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-040.jpg" alt="鐵板上鮑魚殼疊放冒著蒸氣，頂端點綴檸檬片"><figcaption>鐵板上鮑魚殼疊放冒著蒸氣，頂端點綴檸檬片<span>2022-04-03 19:28 · IMG_8447</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-041.jpg" alt="主廚雙手在鐵板上鋪排綠葉，準備襯托下一道菜"><figcaption>主廚雙手在鐵板上鋪排綠葉，準備襯托下一道菜<span>2022-04-03 19:28 · IMG_8449</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-042.jpg" alt="鐵板燒主廚雙手按壓翠綠葉片，準備鹽焗鮑魚"><figcaption>鐵板燒主廚雙手按壓翠綠葉片，準備鹽焗鮑魚<span>2022-04-03 19:28 · IMG_8450</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-043.jpg" alt="鐵板上只剩一片綠葉，主廚退到一旁等候"><figcaption>鐵板上只剩一片綠葉，主廚退到一旁等候<span>2022-04-03 19:28 · IMG_8451</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-044.jpg" alt="主廚在鐵板上堆起雪白鹽山，封住底下食材"><figcaption>主廚在鐵板上堆起雪白鹽山，封住底下食材<span>2022-04-03 19:29 · IMG_8452</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-045.jpg" alt="主廚握著小鏟修整鹽堆，紅盤鹽巴放在旁邊"><figcaption>主廚握著小鏟修整鹽堆，紅盤鹽巴放在旁邊<span>2022-04-03 19:29 · IMG_8455</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-046.jpg" alt="錘紋銅罩蓋住鐵板，主廚的手扶著罩頂把手"><figcaption>錘紋銅罩蓋住鐵板，主廚的手扶著罩頂把手<span>2022-04-03 19:30 · IMG_8456</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-047.jpg" alt="主廚掀開小銅鍋，旁邊銅罩仍罩著鹽焗料理"><figcaption>主廚掀開小銅鍋，旁邊銅罩仍罩著鹽焗料理<span>2022-04-03 19:36 · IMG_8459</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-048.jpg" alt="白瓷盤中魚肉淋上醬汁，點綴番茄與香草"><figcaption>白瓷盤中魚肉淋上醬汁，點綴番茄與香草<span>2022-04-03 19:38 · IMG_8461</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-049.jpg" alt="主廚在鐵板邊澆淋醬汁，貝殼料理冒起熱氣"><figcaption>主廚在鐵板邊澆淋醬汁，貝殼料理冒起熱氣<span>2022-04-03 19:42 · IMG_8463</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-050.jpg" alt="主廚翻動鐵板上的鮑魚，銅鍋與銅罩在一旁"><figcaption>主廚翻動鐵板上的鮑魚，銅鍋與銅罩在一旁<span>2022-04-03 19:42 · IMG_8465</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-051.jpg" alt="鹽山掀罩後冒著蒸氣，主廚提著銅罩在後方"><figcaption>鹽山掀罩後冒著蒸氣，主廚提著銅罩在後方<span>2022-04-03 19:45 · IMG_8466</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-052.jpg" alt="鹽焗完成的白色鹽堆，前景放著待盛裝的碗"><figcaption>鹽焗完成的白色鹽堆，前景放著待盛裝的碗<span>2022-04-03 19:45 · IMG_8467</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-053.jpg" alt="帶殼鮑魚排在綠葉上，表面鋪滿檸檬片"><figcaption>帶殼鮑魚排在綠葉上，表面鋪滿檸檬片<span>2022-04-03 19:48 · IMG_8468</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-054.jpg" alt="主廚在鹽漬鐵板上處理鮑魚，檸檬片還留著"><figcaption>主廚在鹽漬鐵板上處理鮑魚，檸檬片還留著<span>2022-04-03 19:48 · IMG_8471</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-055.jpg" alt="主廚把切好的鮑魚一塊塊排回鐵板上"><figcaption>主廚把切好的鮑魚一塊塊排回鐵板上<span>2022-04-03 19:53 · IMG_8473</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-056.jpg" alt="鮑魚盛入白碗淋上濃醬，叉子擱在碗緣"><figcaption>鮑魚盛入白碗淋上濃醬，叉子擱在碗緣<span>2022-04-03 19:58 · IMG_8476</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-057.jpg" alt="三塊油花細密的生和牛，放在深藍長盤上"><figcaption>三塊油花細密的生和牛，放在深藍長盤上<span>2022-04-03 20:08 · IMG_8478</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-058.jpg" alt="和牛待煎的藍盤在鐵板上，後方擺滿餐盤"><figcaption>和牛待煎的藍盤在鐵板上，後方擺滿餐盤<span>2022-04-03 20:11 · IMG_8481</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-059.jpg" alt="主廚低頭在鐵板上切分粉紅色和牛"><figcaption>主廚低頭在鐵板上切分粉紅色和牛<span>2022-04-03 20:12 · IMG_8483</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-060.jpg" alt="煎好的牛肉切成小塊，旁邊餐盤等著盛裝"><figcaption>煎好的牛肉切成小塊，旁邊餐盤等著盛裝<span>2022-04-03 20:20 · IMG_8485</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-061.jpg" alt="主廚專注切著鐵板上的牛肉，帽尖垂了下來"><figcaption>主廚專注切著鐵板上的牛肉，帽尖垂了下來<span>2022-04-03 20:20 · IMG_8486</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-062.jpg" alt="竹葉紋盤上牛肉切面粉嫩，配洋蔥絲與蒜片"><figcaption>竹葉紋盤上牛肉切面粉嫩，配洋蔥絲與蒜片<span>2022-04-03 20:25 · IMG_8487</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-063.jpg" alt="主廚在鐵板上翻炒米飯，炒飯香氣正盛"><figcaption>主廚在鐵板上翻炒米飯，炒飯香氣正盛<span>2022-04-03 20:43 · IMG_8489</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-064.jpg" alt="一小碗鐵板炒飯放在黑盤上，粒粒分明"><figcaption>一小碗鐵板炒飯放在黑盤上，粒粒分明<span>2022-04-03 20:49 · IMG_8491</span></figcaption></figure>
+</div></section>
+<section id="ch3"><div class="date">2022 年 4 月 3 日夜</div><h2>第三章 · 圖書館夜色</h2><p>晚餐後散步到高雄市立圖書館總館，夜裡的建築燈火通明，階梯與廣場成了大家合照的舞台。幾家人排成一列，笑聲在夜色裡散開；抬頭還能望見 85 大樓的燈光，父子自拍把這座城市的夜晚一起收進畫面。</p><div class="grid">
+<figure><img loading="lazy" src="images/kho-065.jpg" alt="夜裡圖書館總館弧形坡道亮起燈，同行者在上頭"><figcaption>夜裡圖書館總館弧形坡道亮起燈，同行者在上頭<span>2022-04-03 22:02 · IMG_8500</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-066.jpg" alt="圖書館總館夜景，彎曲坡道的燈光一格格延伸"><figcaption>圖書館總館夜景，彎曲坡道的燈光一格格延伸<span>2022-04-03 22:02 · IMG_8501</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-067.jpg" alt="大家站在圖書館坡道上，玻璃帷幕映著夜色"><figcaption>大家站在圖書館坡道上，玻璃帷幕映著夜色<span>2022-04-03 22:02 · IMG_8504</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-068.jpg" alt="從坡道望向圖書館大廳，暖黃燈光透出玻璃"><figcaption>從坡道望向圖書館大廳，暖黃燈光透出玻璃<span>2022-04-03 22:02 · IMG_8505</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-069.jpg" alt="眾人在圖書館總館大布幔下站成一排合照"><figcaption>眾人在圖書館總館大布幔下站成一排合照<span>2022-04-03 22:04 · IMG_8506</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-070.jpg" alt="彩色布幔高掛總館外牆，大家在廣場集合"><figcaption>彩色布幔高掛總館外牆，大家在廣場集合<span>2022-04-03 22:04 · IMG_8507</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-071.jpg" alt="幾個人走過圖書館前廣場，布幔在上方展開"><figcaption>幾個人走過圖書館前廣場，布幔在上方展開<span>2022-04-03 22:04 · IMG_8508</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-072.jpg" alt="夜色中團體站在總館布幔前，燈光照亮廣場"><figcaption>夜色中團體站在總館布幔前，燈光照亮廣場<span>2022-04-03 22:04 · IMG_8509</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-073.jpg" alt="大家在圖書館入口前排好位置，準備合照"><figcaption>大家在圖書館入口前排好位置，準備合照<span>2022-04-03 22:04 · IMG_8510</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-074.jpg" alt="八個人在圖書館總館門前並肩站著合照"><figcaption>八個人在圖書館總館門前並肩站著合照<span>2022-04-03 22:05 · IMG_8511</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-075.jpg" alt="團體合照換個姿勢，背後是發光的玻璃牆面"><figcaption>團體合照換個姿勢，背後是發光的玻璃牆面<span>2022-04-03 22:05 · IMG_8512</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-076.jpg" alt="大家靠攏站在總館廣場，笑著看向鏡頭"><figcaption>大家靠攏站在總館廣場，笑著看向鏡頭<span>2022-04-03 22:05 · IMG_8513</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-077.jpg" alt="圖書館夜景前再拍一張，眾人站得整齊"><figcaption>圖書館夜景前再拍一張，眾人站得整齊<span>2022-04-03 22:05 · IMG_8514</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-078.jpg" alt="閃光燈把廣場照得雪亮，團體合照格外清晰"><figcaption>閃光燈把廣場照得雪亮，團體合照格外清晰<span>2022-04-03 22:05 · IMG_8515</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-079.jpg" alt="兩人自拍背後是八五大樓，塔頂燈光閃爍"><figcaption>兩人自拍背後是八五大樓，塔頂燈光閃爍<span>2022-04-03 22:07 · IMG_8516</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-080.jpg" alt="孩子對鏡頭張大嘴巴，八五大樓矗立夜空"><figcaption>孩子對鏡頭張大嘴巴，八五大樓矗立夜空<span>2022-04-03 22:07 · IMG_8517</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-081.jpg" alt="高樓夜景前自拍，孩子比出勝利手勢"><figcaption>高樓夜景前自拍，孩子比出勝利手勢<span>2022-04-03 22:07 · IMG_8518</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-082.jpg" alt="圖書館總館整棟亮燈，黃色布幔垂在中央"><figcaption>圖書館總館整棟亮燈，黃色布幔垂在中央<span>2022-04-03 22:09 · IMG_8520</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-083.jpg" alt="三個人在圖書館布幔前自拍，夜色正濃"><figcaption>三個人在圖書館布幔前自拍，夜色正濃<span>2022-04-03 22:09 · IMG_8522</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-084.jpg" alt="戴口罩比出勝利手勢，背後是總館大布幔"><figcaption>戴口罩比出勝利手勢，背後是總館大布幔<span>2022-04-03 22:10 · IMG_8523</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-085.jpg" alt="站在圖書館總館斜前方自拍，大樓燈火通明"><figcaption>站在圖書館總館斜前方自拍，大樓燈火通明<span>2022-04-03 22:12 · IMG_8526</span></figcaption></figure>
+</div></section>
+<section id="ch4"><div class="date">2022 年 4 月 4 日上午</div><h2>第四章 · 騎向港邊</h2><p>第二天陽光正好，全員騎上公共自行車出發。林蔭道下樹影斑駁，85 大樓在藍天下格外醒目；騎到高雄展覽館，噴水池與躍起的鯊魚雕塑前合影，還進去看了斑點魟魚。白色裝置藝術下，孩子們牽著車排成一排，是這趟旅程最有朝氣的畫面。</p><div class="grid">
+<figure><img loading="lazy" src="images/kho-086.jpg" alt="隔天樹蔭步道上，粉衣女子揮手入鏡合照"><figcaption>隔天樹蔭步道上，粉衣女子揮手入鏡合照<span>2022-04-04 10:49 · IMG_8532</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-087.jpg" alt="林蔭道上三人自拍，粉紅衣者高舉右手比姿勢"><figcaption>林蔭道上三人自拍，粉紅衣者高舉右手比姿勢<span>2022-04-04 10:49 · IMG_8533</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-088.jpg" alt="樹影下三人靠近鏡頭，墨鏡男子在右前景微笑"><figcaption>樹影下三人靠近鏡頭，墨鏡男子在右前景微笑<span>2022-04-04 10:49 · IMG_8534</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-089.jpg" alt="一名騎士背對鏡頭，沿磚砌林蔭道往深處騎去"><figcaption>一名騎士背對鏡頭，沿磚砌林蔭道往深處騎去<span>2022-04-04 10:50 · IMG_8535</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-090.jpg" alt="陽光穿過樹冠，騎士身影落在斑駁步道中央"><figcaption>陽光穿過樹冠，騎士身影落在斑駁步道中央<span>2022-04-04 10:50 · IMG_8536</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-091.jpg" alt="高聳樹幹夾著小徑，遠處騎士正沿右側前行"><figcaption>高聳樹幹夾著小徑，遠處騎士正沿右側前行<span>2022-04-04 10:50 · IMG_8541</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-092.jpg" alt="紅磚廣場望向85大樓，左下小騎士正橫越空地"><figcaption>紅磚廣場望向85大樓，左下小騎士正橫越空地<span>2022-04-04 10:55 · IMG_8546</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-093.jpg" alt="藍天下85大樓聳立，前景樹叢襯出建築的高度"><figcaption>藍天下85大樓聳立，前景樹叢襯出建築的高度<span>2022-04-04 10:56 · IMG_8548</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-094.jpg" alt="茂密綠意與水邊植物前，85大樓從樹梢後探出"><figcaption>茂密綠意與水邊植物前，85大樓從樹梢後探出<span>2022-04-04 10:56 · IMG_8549</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-095.jpg" alt="三人牽車站在展覽館噴泉前，鯊魚雕塑躍出水面"><figcaption>三人牽車站在展覽館噴泉前，鯊魚雕塑躍出水面<span>2022-04-04 11:00 · IMG_8552</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-096.jpg" alt="圓形水池與紅色吊臂前，一行人牽車停在池畔右側"><figcaption>圓形水池與紅色吊臂前，一行人牽車停在池畔右側<span>2022-04-04 11:00 · IMG_8553</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-097.jpg" alt="橫幅畫面收進展覽館波浪外牆，騎士在噴泉邊集合"><figcaption>橫幅畫面收進展覽館波浪外牆，騎士在噴泉邊集合<span>2022-04-04 11:00 · IMG_8554</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-098.jpg" alt="黑底白斑魟魚貼著藍色池底，另一隻在右後方游動"><figcaption>黑底白斑魟魚貼著藍色池底，另一隻在右後方游動<span>2022-04-04 11:13 · IMG_8555</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-099.jpg" alt="圓斑魟魚正對鏡頭展開身軀，尾巴藏在身後右側"><figcaption>圓斑魟魚正對鏡頭展開身軀，尾巴藏在身後右側<span>2022-04-04 11:13 · IMG_8556</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-100.jpg" alt="魟魚側身停在藍池中，細長尾巴高高翹起彎曲"><figcaption>魟魚側身停在藍池中，細長尾巴高高翹起彎曲<span>2022-04-04 11:13 · IMG_8557</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-101.jpg" alt="昏暗展廳亮著藍紫燈光，紅繩圍住階梯與展示平台"><figcaption>昏暗展廳亮著藍紫燈光，紅繩圍住階梯與展示平台<span>2022-04-04 11:13 · IMG_8558</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-102.jpg" alt="白色幾何裝置前，眾人牽著黃色單車準備排隊合照"><figcaption>白色幾何裝置前，眾人牽著黃色單車準備排隊合照<span>2022-04-04 12:13 · IMG_8560</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-103.jpg" alt="白衣者舉手示意，紅衣背影與單車群站在裝置前方"><figcaption>白衣者舉手示意，紅衣背影與單車群站在裝置前方<span>2022-04-04 12:13 · IMG_8561</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-104.jpg" alt="一人蹲下舉機拍照，粉紅衣者牽車站在紅磚地上"><figcaption>一人蹲下舉機拍照，粉紅衣者牽車站在紅磚地上<span>2022-04-04 12:13 · IMG_8562</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-105.jpg" alt="六名騎士牽車一字排開，白色裝置在樹影後展開"><figcaption>六名騎士牽車一字排開，白色裝置在樹影後展開<span>2022-04-04 12:14 · IMG_8563</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-106.jpg" alt="六人與單車間隔站好，右側紅衣騎士扶著車把"><figcaption>六人與單車間隔站好，右側紅衣騎士扶著車把<span>2022-04-04 12:14 · IMG_8564</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-107.jpg" alt="紅磚地上六人牽車合照，身後是交錯的白色樑架"><figcaption>紅磚地上六人牽車合照，身後是交錯的白色樑架<span>2022-04-04 12:14 · IMG_8565</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-108.jpg" alt="六名騎士站在裝置前，左側兩輛單車靠得較近"><figcaption>六名騎士站在裝置前，左側兩輛單車靠得較近<span>2022-04-04 12:14 · IMG_8566</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-109.jpg" alt="合照中有人抬手遮陽，六輛單車整齊停在身前"><figcaption>合照中有人抬手遮陽，六輛單車整齊停在身前<span>2022-04-04 12:14 · IMG_8567</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-110.jpg" alt="六人扶車面向鏡頭，樹蔭把影子鋪滿紅磚地面"><figcaption>六人扶車面向鏡頭，樹蔭把影子鋪滿紅磚地面<span>2022-04-04 12:14 · IMG_8568</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-111.jpg" alt="最左騎士伸手扶車，六人在白色裝置前留下合影"><figcaption>最左騎士伸手扶車，六人在白色裝置前留下合影<span>2022-04-04 12:14 · IMG_8569</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-112.jpg" alt="近一點的團體照，六輛單車車籃清楚排在前景"><figcaption>近一點的團體照，六輛單車車籃清楚排在前景<span>2022-04-04 12:14 · IMG_8570</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-113.jpg" alt="右側紅衣騎士倚著單車，其餘五人牽車站成一排"><figcaption>右側紅衣騎士倚著單車，其餘五人牽車站成一排<span>2022-04-04 12:14 · IMG_8571</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-114.jpg" alt="六人站在樑架裝置下，藍天與綠樹襯著紅磚廣場"><figcaption>六人站在樑架裝置下，藍天與綠樹襯著紅磚廣場<span>2022-04-04 12:14 · IMG_8572</span></figcaption></figure>
+</div></section>
+<section id="ch5"><div class="date">2022 年 4 月 4 日中午</div><h2>第五章 · 駁二與港灣</h2><p>車隊沿著港邊前進，過步橋、望向高雄流行音樂中心，碼頭邊停著海巡艦。進到駁二藝術特區，紅磚倉庫與巨大的變形金剛裝置讓大家停下腳步，路邊烤香腸攤的香氣，是台灣旅行最熟悉的味道。</p><div class="grid">
+<figure><img loading="lazy" src="images/kho-115.jpg" alt="白衣騎士騎進林蔭小徑，樹影在路面交織成網"><figcaption>白衣騎士騎進林蔭小徑，樹影在路面交織成網<span>2022-04-04 12:18 · IMG_8574</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-116.jpg" alt="幾名騎士沿樹下步道前行，前方孩子身影最清楚"><figcaption>幾名騎士沿樹下步道前行，前方孩子身影最清楚<span>2022-04-04 12:18 · IMG_8575</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-117.jpg" alt="紅衣騎士迎面騎來，身後同伴跟在林蔭道遠處"><figcaption>紅衣騎士迎面騎來，身後同伴跟在林蔭道遠處<span>2022-04-04 12:18 · IMG_8578</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-118.jpg" alt="孩子獨自騎過寬闊石板廣場，朝前方樹林前進"><figcaption>孩子獨自騎過寬闊石板廣場，朝前方樹林前進<span>2022-04-04 12:19 · IMG_8580</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-119.jpg" alt="騎士在廣場中央遠去，右側還有幾輛單車同行"><figcaption>騎士在廣場中央遠去，右側還有幾輛單車同行<span>2022-04-04 12:19 · IMG_8581</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-120.jpg" alt="一名騎士靠左穿越廣場，路燈與大樹立在遠方"><figcaption>一名騎士靠左穿越廣場，路燈與大樹立在遠方<span>2022-04-04 12:19 · IMG_8582</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-121.jpg" alt="兩名騎士分居廣場兩側，石板地面向樹林延伸"><figcaption>兩名騎士分居廣場兩側，石板地面向樹林延伸<span>2022-04-04 12:19 · IMG_8583</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-122.jpg" alt="黃色單車從左側騎過廣場，遠處同伴靠近樹蔭"><figcaption>黃色單車從左側騎過廣場，遠處同伴靠近樹蔭<span>2022-04-04 12:19 · IMG_8584</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-123.jpg" alt="騎士沿排水溝旁前行，廣場邊緣是一排濃密綠樹"><figcaption>騎士沿排水溝旁前行，廣場邊緣是一排濃密綠樹<span>2022-04-04 12:19 · IMG_8585</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-124.jpg" alt="住宅大樓旁的空曠廣場上，兩名騎士一前一後騎行"><figcaption>住宅大樓旁的空曠廣場上，兩名騎士一前一後騎行<span>2022-04-04 12:19 · IMG_8586</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-125.jpg" alt="高樓環繞的廣場中，騎士分散前行，左側停滿單車"><figcaption>高樓環繞的廣場中，騎士分散前行，左側停滿單車<span>2022-04-04 12:19 · IMG_8588</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-126.jpg" alt="長髮騎士騎著黃色單車，背影沒入前方樹蔭小徑"><figcaption>長髮騎士騎著黃色單車，背影沒入前方樹蔭小徑<span>2022-04-04 12:19 · IMG_8589</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-127.jpg" alt="白衣騎士沿磚道遠去，兩旁樹影覆蓋整條路面"><figcaption>白衣騎士沿磚道遠去，兩旁樹影覆蓋整條路面<span>2022-04-04 12:19 · IMG_8590</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-128.jpg" alt="兩名騎士一前一後騎過草地旁的林間小徑"><figcaption>兩名騎士一前一後騎過草地旁的林間小徑<span>2022-04-04 12:19 · IMG_8593</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-129.jpg" alt="騎士身影縮小在步道中央，左側小燈立於草邊"><figcaption>騎士身影縮小在步道中央，左側小燈立於草邊<span>2022-04-04 12:19 · IMG_8595</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-130.jpg" alt="高樹向路面傾斜，騎士在綠蔭隧道中緩緩前進"><figcaption>高樹向路面傾斜，騎士在綠蔭隧道中緩緩前進<span>2022-04-04 12:20 · IMG_8600</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-131.jpg" alt="兩名騎士沿樹下小徑同行，粗壯樹幹佔據右前景"><figcaption>兩名騎士沿樹下小徑同行，粗壯樹幹佔據右前景<span>2022-04-04 12:20 · IMG_8601</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-132.jpg" alt="一行人騎向遠方水岸，灰衣騎士在左前景跟上"><figcaption>一行人騎向遠方水岸，灰衣騎士在左前景跟上<span>2022-04-04 12:22 · IMG_8603</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-133.jpg" alt="灰衣與紅衣騎士並行在寬道上，右側草地散著石塊"><figcaption>灰衣與紅衣騎士並行在寬道上，右側草地散著石塊<span>2022-04-04 12:22 · IMG_8605</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-134.jpg" alt="紅磚坡道通往白色斜張橋，騎士正準備上橋前行"><figcaption>紅磚坡道通往白色斜張橋，騎士正準備上橋前行<span>2022-04-04 12:22 · IMG_8606</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-135.jpg" alt="木棧橋面上騎士往前騎，白色欄杆指向前方建築"><figcaption>木棧橋面上騎士往前騎，白色欄杆指向前方建築<span>2022-04-04 12:22 · IMG_8607</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-136.jpg" alt="橋面在眼前筆直延伸，幾名騎士朝對岸方向前進"><figcaption>橋面在眼前筆直延伸，幾名騎士朝對岸方向前進<span>2022-04-04 12:22 · IMG_8610</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-137.jpg" alt="木棧步橋白欄杆向前延伸，斜桅與港邊建築映著藍天"><figcaption>木棧步橋白欄杆向前延伸，斜桅與港邊建築映著藍天<span>2022-04-04 12:22 · IMG_8611</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-138.jpg" alt="沿港邊步橋前行，左側水面與白色斜桅同框入鏡"><figcaption>沿港邊步橋前行，左側水面與白色斜桅同框入鏡<span>2022-04-04 12:22 · IMG_8613</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-139.jpg" alt="紅白格紋自行車道上，騎士朝深色高樓方向前進"><figcaption>紅白格紋自行車道上，騎士朝深色高樓方向前進<span>2022-04-04 12:23 · IMG_8614</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-140.jpg" alt="格紋車道兩旁草地平坦，騎士背影漸往港區深處"><figcaption>格紋車道兩旁草地平坦，騎士背影漸往港區深處<span>2022-04-04 12:23 · IMG_8615</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-141.jpg" alt="路標旁的格紋車道筆直延伸，遠處高樓矗立晴空下"><figcaption>路標旁的格紋車道筆直延伸，遠處高樓矗立晴空下<span>2022-04-04 12:23 · IMG_8616</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-142.jpg" alt="騎士沿格紋車道迎面而來，身後是港區高樓群"><figcaption>騎士沿格紋車道迎面而來，身後是港區高樓群<span>2022-04-04 12:23 · IMG_8620</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-143.jpg" alt="自行車道旁綠草與鐵軌並行，城市天際線在前方"><figcaption>自行車道旁綠草與鐵軌並行，城市天際線在前方<span>2022-04-04 12:23 · IMG_8621</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-144.jpg" alt="幾位騎士在格紋車道上相會，紅車停在路旁樹下"><figcaption>幾位騎士在格紋車道上相會，紅車停在路旁樹下<span>2022-04-04 12:23 · IMG_8624</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-145.jpg" alt="黃色計程車停靠路邊，騎士沿車道朝深色大樓前進"><figcaption>黃色計程車停靠路邊，騎士沿車道朝深色大樓前進<span>2022-04-04 12:23 · IMG_8630</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-146.jpg" alt="隔著平靜港水望向流行音樂中心，白色屋頂連成一片"><figcaption>隔著平靜港水望向流行音樂中心，白色屋頂連成一片<span>2022-04-04 12:32 · IMG_8632</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-147.jpg" alt="綠色啤酒瓶立在前景，流行音樂中心在港對岸虛化"><figcaption>綠色啤酒瓶立在前景，流行音樂中心在港對岸虛化<span>2022-04-04 12:39 · IMG_8637</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-148.jpg" alt="手持綠瓶對著港灣，白色欄杆與音樂中心遙相呼應"><figcaption>手持綠瓶對著港灣，白色欄杆與音樂中心遙相呼應<span>2022-04-04 12:39 · IMG_8638</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-149.jpg" alt="流行音樂中心蜂巢狀建築臨水而立，港面波光粼粼"><figcaption>流行音樂中心蜂巢狀建築臨水而立，港面波光粼粼<span>2022-04-04 12:41 · IMG_8643</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-150.jpg" alt="海巡艦CG601停泊碼頭，白色艦身與紅磚花台相對"><figcaption>海巡艦CG601停泊碼頭，白色艦身與紅磚花台相對<span>2022-04-04 12:49 · IMG_8645</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-151.jpg" alt="CG601艦艏繫纜靠岸，艦橋高聳在晴朗藍天下"><figcaption>CG601艦艏繫纜靠岸，艦橋高聳在晴朗藍天下<span>2022-04-04 12:49 · IMG_8646</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-152.jpg" alt="在碼頭步道自拍，身後是停泊的海巡艦CG601"><figcaption>在碼頭步道自拍，身後是停泊的海巡艦CG601<span>2022-04-04 12:49 · IMG_8647</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-153.jpg" alt="手拿手機站在花台旁，CG601白色艦身填滿背景"><figcaption>手拿手機站在花台旁，CG601白色艦身填滿背景<span>2022-04-04 12:49 · IMG_8648</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-154.jpg" alt="巨大變形金剛站在駁二紅磚倉庫前，草地一片翠綠"><figcaption>巨大變形金剛站在駁二紅磚倉庫前，草地一片翠綠<span>2022-04-04 13:00 · IMG_8649</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-155.jpg" alt="機器人雕塑守著老倉庫，藤蔓爬滿斑駁的磚牆"><figcaption>機器人雕塑守著老倉庫，藤蔓爬滿斑駁的磚牆<span>2022-04-04 13:00 · IMG_8650</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-156.jpg" alt="兩人在草地前自拍，變形金剛從倉庫屋頂後探身"><figcaption>兩人在草地前自拍，變形金剛從倉庫屋頂後探身<span>2022-04-04 13:00 · IMG_8652</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-157.jpg" alt="鏡頭拉近拍下笑容，機器人與紅磚倉庫仍在身後"><figcaption>鏡頭拉近拍下笑容，機器人與紅磚倉庫仍在身後<span>2022-04-04 13:00 · IMG_8653</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-158.jpg" alt="黑白低角度仰拍變形金剛，灰色天空佔據大半畫面"><figcaption>黑白低角度仰拍變形金剛，灰色天空佔據大半畫面<span>2022-04-04 13:01 · IMG_8656</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-159.jpg" alt="路邊小吃攤前人來人往，騎單車的人停下來歇腳"><figcaption>路邊小吃攤前人來人往，騎單車的人停下來歇腳<span>2022-04-04 13:06 · IMG_8658</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-160.jpg" alt="一群人牽著黃色單車聚在樹蔭下，倉庫牆在身後"><figcaption>一群人牽著黃色單車聚在樹蔭下，倉庫牆在身後<span>2022-04-04 13:06 · IMG_8659</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-161.jpg" alt="黃色共享單車排在老倉庫前，騎士準備再次出發"><figcaption>黃色共享單車排在老倉庫前，騎士準備再次出發<span>2022-04-04 13:06 · IMG_8660</span></figcaption></figure>
+</div></section>
+<section id="ch6"><div class="date">2022 年 4 月 4 日下午</div><h2>第六章 · 三和銀行的下午茶</h2><p>在哈瑪星的老銀行建築裡喝咖啡，金庫大門、銅製咖啡機與高挑的樑柱，把百年金融的氣派變成午後的悠閒。孩子們吃著甜點、大人聊天，戶外座位區再來一張全員自拍，陽光與笑容都剛剛好。</p><div class="grid">
+<figure><img loading="lazy" src="images/kho-162.jpg" alt="烤香腸攤招牌寫著25元，客人牽車站在攤前等候"><figcaption>烤香腸攤招牌寫著25元，客人牽車站在攤前等候<span>2022-04-04 13:06 · IMG_8661</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-163.jpg" alt="香腸攤前單車與人群交錯，遮陽棚下香氣四溢"><figcaption>香腸攤前單車與人群交錯，遮陽棚下香氣四溢<span>2022-04-04 13:06 · IMG_8662</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-164.jpg" alt="哈瑪星小火車木棧軌道延伸，單車停在軌道旁"><figcaption>哈瑪星小火車木棧軌道延伸，單車停在軌道旁<span>2022-04-04 13:06 · IMG_8663</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-165.jpg" alt="小火車從樹蔭深處緩緩駛來，軌道旁拉起圍繩"><figcaption>小火車從樹蔭深處緩緩駛來，軌道旁拉起圍繩<span>2022-04-04 13:12 · IMG_8667</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-166.jpg" alt="白色小火車沿木棧軌道靠近，遊客在旁駐足觀看"><figcaption>白色小火車沿木棧軌道靠近，遊客在旁駐足觀看<span>2022-04-04 13:13 · IMG_8668</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-167.jpg" alt="小火車行經紅磚建築旁，車身綠白相間格外醒目"><figcaption>小火車行經紅磚建築旁，車身綠白相間格外醒目<span>2022-04-04 13:13 · IMG_8669</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-168.jpg" alt="三和銀行咖啡廳吧台後方，銅色器具與浮雕牆面交輝"><figcaption>三和銀行咖啡廳吧台後方，銅色器具與浮雕牆面交輝<span>2022-04-04 13:32 · IMG_8670</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-169.jpg" alt="金字「三和銀行」招牌下，店員在吧台後忙著出杯"><figcaption>金字「三和銀行」招牌下，店員在吧台後忙著出杯<span>2022-04-04 13:36 · IMG_8672</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-170.jpg" alt="厚重金庫門有圓形窗與轉輪，鉚釘排滿鋼鐵門面"><figcaption>厚重金庫門有圓形窗與轉輪，鉚釘排滿鋼鐵門面<span>2022-04-04 13:37 · IMG_8673</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-171.jpg" alt="玻璃櫃中陳列金色咖啡器具，宛如精密的機械藝術品"><figcaption>玻璃櫃中陳列金色咖啡器具，宛如精密的機械藝術品<span>2022-04-04 13:37 · IMG_8674</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-172.jpg" alt="咖啡廳座無虛席，少年在前景低頭吃著點心看手機"><figcaption>咖啡廳座無虛席，少年在前景低頭吃著點心看手機<span>2022-04-04 13:39 · IMG_8675</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-173.jpg" alt="少年坐在藤椅上滑手機，身後滿是午茶時光的客人"><figcaption>少年坐在藤椅上滑手機，身後滿是午茶時光的客人<span>2022-04-04 13:39 · IMG_8676</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-174.jpg" alt="挑高空間木樑與吊燈交錯，客人坐滿整間老銀行"><figcaption>挑高空間木樑與吊燈交錯，客人坐滿整間老銀行<span>2022-04-04 13:40 · IMG_8677</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-175.jpg" alt="長桌旁少年們吃著甜點，有人舉起相機記錄這一刻"><figcaption>長桌旁少年們吃著甜點，有人舉起相機記錄這一刻<span>2022-04-04 13:42 · IMG_8678</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-176.jpg" alt="從另一角度望向滿座的咖啡廳，吊燈照亮白牆拱窗"><figcaption>從另一角度望向滿座的咖啡廳，吊燈照亮白牆拱窗<span>2022-04-04 13:42 · IMG_8680</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-177.jpg" alt="金庫門靜靜立在座位區後方，客人獨坐桌前喝飲料"><figcaption>金庫門靜靜立在座位區後方，客人獨坐桌前喝飲料<span>2022-04-04 13:42 · IMG_8682</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-178.jpg" alt="綠標籤冷萃瓶與空玻璃杯放在大理石桌上待斟"><figcaption>綠標籤冷萃瓶與空玻璃杯放在大理石桌上待斟<span>2022-04-04 13:42 · IMG_8683</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-179.jpg" alt="瓶身綠標籤寫著字樣，旁邊雙層玻璃杯透著光"><figcaption>瓶身綠標籤寫著字樣，旁邊雙層玻璃杯透著光<span>2022-04-04 13:42 · IMG_8684</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-180.jpg" alt="小玻璃杯已斟入咖啡，綠標籤瓶子立在桌上陪襯"><figcaption>小玻璃杯已斟入咖啡，綠標籤瓶子立在桌上陪襯<span>2022-04-04 13:44 · IMG_8685</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-181.jpg" alt="栗子奶油蛋糕特寫，白色擠花堆疊出細緻的層次"><figcaption>栗子奶油蛋糕特寫，白色擠花堆疊出細緻的層次<span>2022-04-04 13:55 · IMG_8687</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-182.jpg" alt="少年比著勝利手勢，桌上托盤放著蛋糕與飲料"><figcaption>少年比著勝利手勢，桌上托盤放著蛋糕與飲料<span>2022-04-04 13:56 · IMG_8688</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-183.jpg" alt="三位少年並坐長桌前，面前各有一盤精緻甜點"><figcaption>三位少年並坐長桌前，面前各有一盤精緻甜點<span>2022-04-04 13:56 · IMG_8690</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-184.jpg" alt="少年們對鏡頭比手勢，紅衣與甜點讓畫面更熱鬧"><figcaption>少年們對鏡頭比手勢，紅衣與甜點讓畫面更熱鬧<span>2022-04-04 13:56 · IMG_8691</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-185.jpg" alt="少年拆著小包裝，面前橙黃色水果蛋糕等待品嚐"><figcaption>少年拆著小包裝，面前橙黃色水果蛋糕等待品嚐<span>2022-04-04 13:57 · IMG_8692</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-186.jpg" alt="少年對鏡頭微笑，桌前水果蛋糕色彩鮮明誘人"><figcaption>少年對鏡頭微笑，桌前水果蛋糕色彩鮮明誘人<span>2022-04-04 13:57 · IMG_8693</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-187.jpg" alt="少年低頭看著芒果冰淇淋甜點，露出靦腆笑容"><figcaption>少年低頭看著芒果冰淇淋甜點，露出靦腆笑容<span>2022-04-04 13:57 · IMG_8694</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-188.jpg" alt="少年閉眼咧嘴大笑，面前放著水果冰淇淋甜點"><figcaption>少年閉眼咧嘴大笑，面前放著水果冰淇淋甜點<span>2022-04-04 13:57 · IMG_8695</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-189.jpg" alt="老屋庭院兩把花傘下，擺著紅白戶外桌椅"><figcaption>老屋庭院兩把花傘下，擺著紅白戶外桌椅<span>2022-04-04 14:07 · IMG_8707</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-190.jpg" alt="陽光灑在老屋磚牆庭院，遊客走過花傘旁"><figcaption>陽光灑在老屋磚牆庭院，遊客走過花傘旁<span>2022-04-04 14:07 · IMG_8708</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-191.jpg" alt="三和銀行咖啡廳吧台，店員在金屬牆前忙碌"><figcaption>三和銀行咖啡廳吧台，店員在金屬牆前忙碌<span>2022-04-04 14:09 · IMG_8710</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-192.jpg" alt="咖啡廳高聳銅色浮雕牆下，店員整理吧台"><figcaption>咖啡廳高聳銅色浮雕牆下，店員整理吧台<span>2022-04-04 14:09 · IMG_8711</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-193.jpg" alt="拱門走廊望向入口，吊燈映著深色木柱"><figcaption>拱門走廊望向入口，吊燈映著深色木柱<span>2022-04-04 14:09 · IMG_8712</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-194.jpg" alt="咖啡廳拱門內側，幾位客人站在門口光線中"><figcaption>咖啡廳拱門內側，幾位客人站在門口光線中<span>2022-04-04 14:09 · IMG_8713</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-195.jpg" alt="銅色斜面浮雕與燭台燈飾，吧台店員低頭工作"><figcaption>銅色斜面浮雕與燭台燈飾，吧台店員低頭工作<span>2022-04-04 14:09 · IMG_8714</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-196.jpg" alt="「三和銀行」招牌下，店員在華麗吧台後忙碌"><figcaption>「三和銀行」招牌下，店員在華麗吧台後忙碌<span>2022-04-04 14:09 · IMG_8715</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-197.jpg" alt="三和銀行櫃台全景，銅雕牆與復古燈飾相映"><figcaption>三和銀行櫃台全景，銅雕牆與復古燈飾相映<span>2022-04-04 14:09 · IMG_8716</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-198.jpg" alt="深色木吧台鑲金色紋飾，兩位店員沖煮咖啡"><figcaption>深色木吧台鑲金色紋飾，兩位店員沖煮咖啡<span>2022-04-04 14:10 · IMG_8719</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-199.jpg" alt="大樹下庭院一角，傘下有人坐在磚牆旁休息"><figcaption>大樹下庭院一角，傘下有人坐在磚牆旁休息<span>2022-04-04 14:19 · IMG_8723</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-200.jpg" alt="轉角五層歷史建築矗立街口，藍天映襯米色外牆"><figcaption>轉角五層歷史建築矗立街口，藍天映襯米色外牆<span>2022-04-04 14:23 · IMG_8724</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-201.jpg" alt="仰拍三和銀行大樓轉角，陽光從屋頂邊緣灑下"><figcaption>仰拍三和銀行大樓轉角，陽光從屋頂邊緣灑下<span>2022-04-04 14:23 · IMG_8725</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-202.jpg" alt="紅磚老建築側面，樹影落在人行道與牆面"><figcaption>紅磚老建築側面，樹影落在人行道與牆面<span>2022-04-04 14:24 · IMG_8727</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-203.jpg" alt="隔著寬闊馬路望向紅磚拱廊建築與藍天"><figcaption>隔著寬闊馬路望向紅磚拱廊建築與藍天<span>2022-04-04 14:24 · IMG_8729</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-204.jpg" alt="地磚拼出1921年份，客人站在咖啡廳櫃台前"><figcaption>地磚拼出1921年份，客人站在咖啡廳櫃台前<span>2022-04-04 14:25 · IMG_8731</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-205.jpg" alt="戶外長桌團體自拍，眾人對鏡頭比手勢微笑"><figcaption>戶外長桌團體自拍，眾人對鏡頭比手勢微笑<span>2022-04-04 14:42 · IMG_8733</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-206.jpg" alt="遮陽傘下午餐合照，粉衣女士在右側比愛心"><figcaption>遮陽傘下午餐合照，粉衣女士在右側比愛心<span>2022-04-04 14:42 · IMG_8736</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-207.jpg" alt="另一角度的戶外午餐自拍，桌上甜點清晰可見"><figcaption>另一角度的戶外午餐自拍，桌上甜點清晰可見<span>2022-04-04 14:42 · IMG_8737</span></figcaption></figure>
+</div></section>
+<section id="ch7"><div class="date">2022 年 4 月 4 日下午 – 傍晚</div><h2>第七章 · 駁二慢遊，傍晚收尾</h2><p>午後繼續在駁二散步：大草原、彩繪機器人、巨幅壁畫與倉庫巷弄，每個轉角都有驚喜。走進 BeerTalk 啤酒吧，彩繪玻璃天花板與一整排啤酒龍頭令人驚艷。傍晚在倉庫前合照、沿著街道走回，兩天的高雄之旅，在笑聲中畫下句點。</p><div class="grid">
+<figure><img loading="lazy" src="images/kho-208.jpg" alt="少年走過駁二大草原，遠方高樓與白雲相映"><figcaption>少年走過駁二大草原，遠方高樓與白雲相映<span>2022-04-04 15:14 · IMG_8740</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-209.jpg" alt="草原鐵軌痕跡延伸，少年回頭望向鏡頭方向"><figcaption>草原鐵軌痕跡延伸，少年回頭望向鏡頭方向<span>2022-04-04 15:14 · IMG_8742</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-210.jpg" alt="粉衣女士站在彩繪機器人旁，樹下笑著合照"><figcaption>粉衣女士站在彩繪機器人旁，樹下笑著合照<span>2022-04-04 15:19 · IMG_8743</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-211.jpg" alt="兩人分站彩繪機器人兩側，機器人胸前有藍牌"><figcaption>兩人分站彩繪機器人兩側，機器人胸前有藍牌<span>2022-04-04 15:19 · IMG_8746</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-212.jpg" alt="粉衣女士與少年夾著機器人，雙腳站得更開"><figcaption>粉衣女士與少年夾著機器人，雙腳站得更開<span>2022-04-04 15:19 · IMG_8747</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-213.jpg" alt="工人雕像背影，藍褲白衫寫著駁二字樣"><figcaption>工人雕像背影，藍褲白衫寫著駁二字樣<span>2022-04-04 15:21 · IMG_8749</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-214.jpg" alt="三名少年站在巨型機器壁畫前，壁畫標著2號"><figcaption>三名少年站在巨型機器壁畫前，壁畫標著2號<span>2022-04-04 15:30 · IMG_8752</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-215.jpg" alt="壁畫前少年們調整站位，紅色機械圖案占滿牆面"><figcaption>壁畫前少年們調整站位，紅色機械圖案占滿牆面<span>2022-04-04 15:30 · IMG_8754</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-216.jpg" alt="駁二藝術特區入口壁畫，畫出透視倉庫走廊"><figcaption>駁二藝術特區入口壁畫，畫出透視倉庫走廊<span>2022-04-04 15:30 · IMG_8758</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-217.jpg" alt="紅磚倉庫門楣上，兩尊彩色娃娃並肩而坐"><figcaption>紅磚倉庫門楣上，兩尊彩色娃娃並肩而坐<span>2022-04-04 15:30 · IMG_8759</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-218.jpg" alt="一行人沿樹蔭步道走向倉庫，背包隨步伐晃動"><figcaption>一行人沿樹蔭步道走向倉庫，背包隨步伐晃動<span>2022-04-04 15:36 · IMG_8760</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-219.jpg" alt="少年們走在草地旁小徑，左側牆面有塗鴉"><figcaption>少年們走在草地旁小徑，左側牆面有塗鴉<span>2022-04-04 15:36 · IMG_8761</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-220.jpg" alt="四名少年靠著斑駁牆站立，牆角畫著小男孩"><figcaption>四名少年靠著斑駁牆站立，牆角畫著小男孩<span>2022-04-04 15:42 · IMG_8766</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-221.jpg" alt="紫色動漫海報特寫，QUESTIONS字樣在上方"><figcaption>紫色動漫海報特寫，QUESTIONS字樣在上方<span>2022-04-04 15:44 · IMG_8769</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-222.jpg" alt="倉庫巷弄紅磚道，遊客走向遠處展覽入口"><figcaption>倉庫巷弄紅磚道，遊客走向遠處展覽入口<span>2022-04-04 15:45 · IMG_8770</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-223.jpg" alt="少年迎面走來倉庫巷，紅短褲格外醒目"><figcaption>少年迎面走來倉庫巷，紅短褲格外醒目<span>2022-04-04 15:45 · IMG_8771</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-224.jpg" alt="少年在巷中邊走邊摸臉，倉庫牆面斑駁"><figcaption>少年在巷中邊走邊摸臉，倉庫牆面斑駁<span>2022-04-04 15:45 · IMG_8772</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-225.jpg" alt="有遮棚的倉庫長廊，遊客在紅磚道上散步"><figcaption>有遮棚的倉庫長廊，遊客在紅磚道上散步<span>2022-04-04 15:45 · IMG_8773</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-226.jpg" alt="BeerTalk長吧台與彩繪玻璃天花板，銅酒柱整排"><figcaption>BeerTalk長吧台與彩繪玻璃天花板，銅酒柱整排<span>2022-04-04 15:57 · IMG_8774</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-227.jpg" alt="彩繪玻璃天花板下，啤酒吧吧台延伸到深處"><figcaption>彩繪玻璃天花板下，啤酒吧吧台延伸到深處<span>2022-04-04 15:57 · IMG_8776</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-228.jpg" alt="啤酒吧用餐區，長桌高椅與電視螢幕並列"><figcaption>啤酒吧用餐區，長桌高椅與電視螢幕並列<span>2022-04-04 15:57 · IMG_8777</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-229.jpg" alt="倉庫外巷口掛著圓形啤酒招牌，戶外桌椅排開"><figcaption>倉庫外巷口掛著圓形啤酒招牌，戶外桌椅排開<span>2022-04-04 15:57 · IMG_8779</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-230.jpg" alt="BeerTalk玻璃門特寫，門上貼著營業時間標示"><figcaption>BeerTalk玻璃門特寫，門上貼著營業時間標示<span>2022-04-04 15:57 · IMG_8781</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-231.jpg" alt="整面啤酒冷藏櫃發著暖光，瓶罐排列整齊"><figcaption>整面啤酒冷藏櫃發著暖光，瓶罐排列整齊<span>2022-04-04 15:59 · IMG_8782</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-232.jpg" alt="橘色柱子旁的吧台區，吊燈照著空桌椅"><figcaption>橘色柱子旁的吧台區，吊燈照著空桌椅<span>2022-04-04 15:59 · IMG_8783</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-233.jpg" alt="啤酒吧寬敞座位區，客人分散坐在木桌旁"><figcaption>啤酒吧寬敞座位區，客人分散坐在木桌旁<span>2022-04-04 15:59 · IMG_8784</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-234.jpg" alt="藍紅皮椅與長桌，餐廳深處彩繪天花板透光"><figcaption>藍紅皮椅與長桌，餐廳深處彩繪天花板透光<span>2022-04-04 15:59 · IMG_8785</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-235.jpg" alt="橘牆廚房裡的披薩窯爐，旁邊疊著白盤子"><figcaption>橘牆廚房裡的披薩窯爐，旁邊疊著白盤子<span>2022-04-04 15:59 · IMG_8786</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-236.jpg" alt="啤酒櫃上方掛滿圓形酒標，冷藏瓶身映紅光"><figcaption>啤酒櫃上方掛滿圓形酒標，冷藏瓶身映紅光<span>2022-04-04 16:00 · IMG_8788</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-237.jpg" alt="銅色啤酒龍頭整排沿長吧台，電視掛在上方"><figcaption>銅色啤酒龍頭整排沿長吧台，電視掛在上方<span>2022-04-04 16:00 · IMG_8790</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-238.jpg" alt="彩繪玻璃天花板倒映吧台，酒柱一字排開"><figcaption>彩繪玻璃天花板倒映吧台，酒柱一字排開<span>2022-04-04 16:00 · IMG_8791</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-239.jpg" alt="紅衣少年坐在吧台邊，抬頭看彩繪玻璃天花板"><figcaption>紅衣少年坐在吧台邊，抬頭看彩繪玻璃天花板<span>2022-04-04 16:00 · IMG_8793</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-240.jpg" alt="紅衣少年雙手交握靠吧台，側臉望向店內"><figcaption>紅衣少年雙手交握靠吧台，側臉望向店內<span>2022-04-04 16:00 · IMG_8794</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-241.jpg" alt="從吧台尾端望去，彩繪天花板與電視連成一線"><figcaption>從吧台尾端望去，彩繪天花板與電視連成一線<span>2022-04-04 17:01 · IMG_8795</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-242.jpg" alt="三人在倉庫前戶外桌旁，女生比出俏皮手勢"><figcaption>三人在倉庫前戶外桌旁，女生比出俏皮手勢<span>2022-04-04 17:02 · IMG_8800</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-243.jpg" alt="倉庫牆前三人聊天，黑鐵桌椅擺在紅磚地上"><figcaption>倉庫牆前三人聊天，黑鐵桌椅擺在紅磚地上<span>2022-04-04 17:02 · IMG_8801</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-244.jpg" alt="三人站姿微調再拍一張，傍晚光線柔和"><figcaption>三人站姿微調再拍一張，傍晚光線柔和<span>2022-04-04 17:02 · IMG_8802</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-245.jpg" alt="紅衣少年拿手機站在巷口，身旁孩子低頭看螢幕"><figcaption>紅衣少年拿手機站在巷口，身旁孩子低頭看螢幕<span>2022-04-04 17:02 · IMG_8803</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-246.jpg" alt="灰衣孩子手持手機笑看鏡頭，倉庫巷道在身後"><figcaption>灰衣孩子手持手機笑看鏡頭，倉庫巷道在身後<span>2022-04-04 17:02 · IMG_8804</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-247.jpg" alt="少年低頭看手機，戶外桌上放著手提包"><figcaption>少年低頭看手機，戶外桌上放著手提包<span>2022-04-04 17:02 · IMG_8807</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-248.jpg" alt="一行人在BeerTalk門外集合，紅磚巷道延伸遠方"><figcaption>一行人在BeerTalk門外集合，紅磚巷道延伸遠方<span>2022-04-04 17:02 · IMG_8808</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-249.jpg" alt="眾人背影走在街道旁，黃色旗幟在路口飄揚"><figcaption>眾人背影走在街道旁，黃色旗幟在路口飄揚<span>2022-04-04 17:41 · IMG_8812</span></figcaption></figure>
+<figure><img loading="lazy" src="images/kho-250.jpg" alt="傍晚離開駁二，孩子們沿人行道走向旗幟處"><figcaption>傍晚離開駁二，孩子們沿人行道走向旗幟處<span>2022-04-04 17:41 · IMG_8814</span></figcaption></figure>
+</div></section>
+<section class="mood" id="mood"><h2>心情寫照〈港都的風，朋友的笑〉</h2>
+<p>有些旅行，風景是主角；有些旅行，人才是。這趟高雄，兩者都有。</p>
+<p>清明連假，幾個家庭湊在一起南下。第一晚的紅酒還沒醒，大家的話已經說不完；鐵板燒的火焰升起時，孩子們的眼睛跟著主廚的手轉，大人們舉杯，慶祝難得的相聚。圖書館前的夜色裡，我們排成一列拍照，誰也不知道這張照片會在幾年後變得這麼珍貴。</p>
+<p>第二天騎著自行車穿過林蔭道、港邊與駁二的紅磚倉庫，陽光把每個人的影子拉得長長的。孩子們在白色裝置下牽車合照的模樣，讓人想起：他們長大的速度，總是比我們拍照的速度還快。</p>
+<p>所以更要把握每一次能一起出門的機會。高雄的風還在吹，朋友的笑聲還在耳邊。慢慢走，走到老——下一次，我們再一起出發。</p></section>
+<div id="lb"><button id="close">×</button><button id="prev">‹</button><img id="lbimg"><div id="cap"></div><button id="next">›</button></div>
+<script>var imgs=[].slice.call(document.querySelectorAll('figure img')),cur=0,lb=document.getElementById('lb');
+function show(i){cur=(i+imgs.length)%imgs.length;document.getElementById('lbimg').src=imgs[cur].src;document.getElementById('cap').textContent=imgs[cur].alt;lb.style.display='block'}
+imgs.forEach(function(im,i){im.onclick=function(){show(i)}});
+document.getElementById('close').onclick=function(){lb.style.display='none'};
+document.getElementById('prev').onclick=function(e){e.stopPropagation();show(cur-1)};
+document.getElementById('next').onclick=function(e){e.stopPropagation();show(cur+1)};
+document.addEventListener('keydown',function(e){if(lb.style.display!=='block')return;if(e.key==='Escape')lb.style.display='none';if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});</script>
+
+<script>
+(function(){
+var header=document.querySelector('header');
+if(header){var bg=getComputedStyle(header).backgroundImage;if(bg&&bg!=='none'){document.documentElement.style.setProperty('--hero',bg);header.style.backgroundImage='none';}}
+var bar=document.createElement('div');bar.id='progress';document.body.appendChild(bar);
+var tb=document.createElement('button');tb.id='topBtn';tb.textContent='↑';tb.title='回到頂部';tb.onclick=function(){scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(tb);
+var hd=document.querySelector('header>div,.hero .t');
+addEventListener('scroll',function(){var h=document.documentElement,y=h.scrollTop;bar.style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';tb.classList.toggle('show',y>700);if(hd&&y<innerHeight)hd.style.transform='translateY('+(y*.28)+'px)';},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});
+document.querySelectorAll('figure,.card').forEach(function(f,i){f.style.transitionDelay=(i%4)*70+'ms';io.observe(f);});
+document.querySelectorAll('section h2,.ch h2').forEach(function(el){io.observe(el);});
+if(matchMedia('(pointer:fine)').matches){document.querySelectorAll('figure,.card').forEach(function(f){
+ f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform='translateY(-6px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg)';});
+ f.addEventListener('pointerleave',function(){f.style.transform='';});
+});}
+var secs=[].slice.call(document.querySelectorAll('section[id]')),links=[].slice.call(document.querySelectorAll('nav a'));
+if(secs.length&&links.length){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('active',a.hash==='#'+e.target.id);});});},{rootMargin:'-35% 0px -55% 0px'});secs.forEach(function(s){io2.observe(s);});}
+})();
+</script></body></html>
